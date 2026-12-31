@@ -128,6 +128,16 @@ button {
   display: none;
 }
 
+.total {
+  font-size: 18px;
+}
+
+.total strong {
+  color: #ffd23f;
+  font-size: 32px;
+  vertical-align: middle;
+}
+
 fieldset {
   border: 0;
 }
@@ -214,6 +224,15 @@ body.light #lock.holding {
 
   #menu h2 {
     display: none;
+  }
+
+  .total strong {
+    font-size: 24px;
+  }
+
+  #menu .card {
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 
   .card {

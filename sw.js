@@ -1,7 +1,7 @@
 // Guarda el juego en el equipo para usarlo sin internet.
 // Al publicar cambios, sube el número de versión.
 const PREFIX = 'cazabichos-';
-const CACHE = `${PREFIX}v3`;
+const CACHE = `${PREFIX}v4`;
 
 const FILES = [
   './',

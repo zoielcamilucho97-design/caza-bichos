@@ -182,11 +182,18 @@
         drops: Array.from({ length: 9 }, () => ({ angle: rand(0, TAU), far: rand(0.7, 1.5), r: rand(0.1, 0.28) })),
       });
       spawnTimer = 0.9;
-      $('count').textContent = ++count;
+      count++;
+      showCount();
       Sound.splat();
       if (navigator.vibrate) navigator.vibrate(40);
       return;
     }
+  }
+
+  // El contador se ve arriba durante el juego y también en el menú
+  function showCount() {
+    $('count').textContent = count;
+    $('menu-count').textContent = count;
   }
 
   // Cada dedo o pata genera su propio pointerdown
@@ -286,7 +293,7 @@
 
   $('reset').addEventListener('click', () => {
     count = 0;
-    $('count').textContent = count;
+    showCount();
   });
 
   $('quit').addEventListener('click', () => {
