@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Caza Bichos · juego para gatos</title>
+  <meta name="theme-color" content="#0f2a20">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Caza Bichos">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Zona de juego"></canvas>
+
+  <div id="counter" class="hidden">Atrapados: <strong id="count">0</strong></div>
+
+  <button id="lock" class="hidden" type="button" aria-label="Mantén presionado 3 segundos para abrir el menú">⚙</button>
+
+  <section id="start" class="overlay">
+    <div class="card">
+      <h1>Caza Bichos</h1>
+      <p>Un juego para tu gato. Toca <b>Jugar</b> y deja el equipo en el piso.</p>
+      <fieldset>
+        <legend>Fondo</legend>
+        <div class="options backgrounds"></div>
+      </fieldset>
+      <button id="play" class="primary" type="button">Jugar</button>
+      <button id="install" type="button">Descargar app</button>
+      <p id="install-help" class="help hidden" role="status"></p>
+      <p class="help">Para abrir el menú durante el juego, mantén presionado ⚙ por 3 segundos.</p>
+      <p id="offline-status" class="help"></p>
+    </div>
+  </section>
+
+  <section id="menu" class="overlay hidden">
+    <div class="card">
+      <h2>Ajustes</h2>
+      <fieldset>
+        <legend>Velocidad</legend>
+        <div class="options">
+          <label><input type="radio" name="speed" value="slow"><span>Lento</span></label>
+          <label><input type="radio" name="speed" value="normal"><span>Normal</span></label>
+          <label><input type="radio" name="speed" value="fast"><span>Rápido</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Fondo</legend>
+        <div class="options backgrounds"></div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="sound"> Sonido</label>
+      <button id="resume" class="primary" type="button">Seguir jugando</button>
+      <button id="reset" type="button">Reiniciar contador</button>
+      <button id="quit" type="button">Volver al inicio</button>
+    </div>
+  </section>
+
+  <script src="js/audio.js"></script>
+  <script src="js/insects.js"></script>
+  <script src="js/backgrounds.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

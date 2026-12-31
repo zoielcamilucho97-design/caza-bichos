@@ -1,0 +1,256 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0f2a20;
+  color: #f4f7f5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#counter {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(14px + env(safe-area-inset-left));
+  font-size: clamp(14px, 2.5vmin, 22px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+#lock {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 24px;
+  color: #fff;
+  opacity: 0.45;
+  touch-action: none;
+  /* El anillo se llena mientras se mantiene presionado */
+  background: conic-gradient(#ffd23f var(--hold, 0%), rgba(255, 255, 255, 0.15) 0);
+}
+
+#lock.holding {
+  opacity: 1;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  overflow-y: auto;
+  touch-action: pan-y;
+  background: rgba(6, 20, 15, 0.82);
+  padding:
+    calc(16px + env(safe-area-inset-top))
+    calc(16px + env(safe-area-inset-right))
+    calc(16px + env(safe-area-inset-bottom))
+    calc(16px + env(safe-area-inset-left));
+}
+
+.card {
+  margin: auto;
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(18px, 4vmin, 32px);
+  border-radius: 20px;
+  background: #183d30;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(30px, 8vmin, 46px);
+  color: #ffd23f;
+}
+
+h2 {
+  color: #ffd23f;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.card button {
+  min-height: 48px;
+  border: 2px solid #7fc8ff;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 17px;
+}
+
+.card button.primary {
+  border-color: #ffd23f;
+  background: #ffd23f;
+  color: #10261e;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.help {
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+#offline-status:empty {
+  display: none;
+}
+
+fieldset {
+  border: 0;
+}
+
+legend {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.options label {
+  flex: 1;
+}
+
+.backgrounds label {
+  flex: 1 0 28%;
+}
+
+/* Fondos claros: texto y botón oscuros */
+body.light #counter {
+  color: #14233a;
+  opacity: 0.85;
+}
+
+body.light #lock {
+  background: conic-gradient(#e08a00 var(--hold, 0%), rgba(20, 35, 58, 0.35) 0);
+  opacity: 0.7;
+}
+
+body.light #lock.holding {
+  opacity: 1;
+}
+
+.options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.options span {
+  display: block;
+  padding: 12px 4px;
+  border: 2px solid #7fc8ff;
+  border-radius: 12px;
+}
+
+.options input:checked + span {
+  background: #7fc8ff;
+  color: #10261e;
+  font-weight: 700;
+}
+
+.options input:focus-visible + span {
+  outline: 3px solid #fff;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.check input {
+  width: 24px;
+  height: 24px;
+}
+
+/* Celular en horizontal: menos espacio vertical */
+@media (max-height: 480px) {
+  .card {
+    gap: 8px;
+    padding: 14px 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  #menu h2 {
+    display: none;
+  }
+
+  .card {
+    width: min(100%, 620px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+
+  .card > * {
+    grid-column: 1 / -1;
+  }
+
+  #menu .card > .check,
+  #menu .card > button,
+  #play,
+  #install {
+    grid-column: auto;
+  }
+
+  .backgrounds label {
+    flex-basis: 0;
+  }
+
+  #menu button {
+    min-height: 40px;
+  }
+
+  .options span {
+    padding: 7px 4px;
+  }
+
+  legend {
+    margin-bottom: 4px;
+  }
+
+  .check {
+    min-height: 32px;
+  }
+}
